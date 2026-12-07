@@ -47,11 +47,14 @@ physeq <- phyloseq(otu_table(as.matrix(otu), taxa_are_rows = TRUE),
                    sample_data(metadata))
 
 
-# --- Mock community --------------------------------------------------------------
-# OTUs recovered in the mock community samples, to compare with the expected
-# species. Mock samples are then removed.
+# --- Control samples and mock community ------------------------------------------
+# Control samples: mock communities, extraction blanks (water) and sampling blanks.
+# OTUs recovered in the mock community samples are listed, to compare with the
+# expected species. Mock samples are then removed.
 
 mock_samples <- c("Mock_2023", "Mock_2024", "Mock_2025")
+extraction_blanks <- c("Water_2024", "Water_2025", "Water_2025_2")
+sampling_blanks <- c("24MO11_T1", "24MO11_T2", "25ZM05_T1", "25ZM05_T2")
 
 mock <- prune_samples(mock_samples, physeq)
 mock <- prune_taxa(taxa_sums(mock) > 0, mock)
@@ -62,6 +65,17 @@ physeq <- prune_samples(!sample_names(physeq) %in% mock_samples, physeq)
 
 # --- Plastid and mitochondrial OTUs ------------------------------------------------
 # Chloroplast and mitochondrial OTUs are amplified from plant DNA and are removed.
+# Before removal, in nectar samples: chloroplast OTUs ranked by reads (the most
+# abundant one is the chloroplast OTU of Table S8), share of chloroplast reads per
+# sample, and number of samples where they exceed half of the reads.
+
+nectar <- prune_samples(!sample_names(physeq) %in% c(extraction_blanks, sampling_blanks), physeq)
+chloroplasts <- subset_taxa(nectar, Order %in% "Chloroplast")
+head(sort(taxa_sums(chloroplasts), decreasing = TRUE))
+
+chloroplast_share <- sample_sums(chloroplasts) / sample_sums(nectar)
+summary(chloroplast_share)
+table(chloroplast_share > 0.5)
 
 physeq <- subset_taxa(physeq, !(Order %in% "Chloroplast" | Family %in% "Mitochondria"))
 
@@ -69,9 +83,6 @@ physeq <- subset_taxa(physeq, !(Order %in% "Chloroplast" | Family %in% "Mitochon
 # --- Contaminant OTUs --------------------------------------------------------------
 # OTUs exceeding 5% of the bacterial reads in at least one extraction blank
 # (water) or sampling blank are removed. Blanks are then set aside.
-
-extraction_blanks <- c("Water_2024", "Water_2025", "Water_2025_2")
-sampling_blanks <- c("24MO11_T1", "24MO11_T2", "25ZM05_T1", "25ZM05_T2")
 
 blank_reads <- as(otu_table(physeq), "matrix")[, c(extraction_blanks, sampling_blanks)]
 blank_prop <- sweep(blank_reads, 2, colSums(blank_reads), "/")
