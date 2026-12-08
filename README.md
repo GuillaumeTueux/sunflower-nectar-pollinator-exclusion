@@ -20,7 +20,7 @@ the ENA reads with the read-processing pipeline. The *Metschnikowia* tree is bui
 the deposited FASTA file. Both steps are described under "Upstream steps".
 
 The scripts are run from the repository root and read their input files from `data/`,
-organised as below. The content of each file is described in the header of the script
+organised as below. These are the files used for the analyses: the deposited files can differ in name and column names. The content of each file is described in the header of the script
 that reads it. Tables and some figures are written to `output/` (created by the
 scripts); the other figures are displayed in R.
 
