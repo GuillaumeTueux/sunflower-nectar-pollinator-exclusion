@@ -503,26 +503,30 @@ figure_s4
 
 
 # --- Cultivars under no access ---------------------------------------------------------
-# No-access samples only. Hill numbers: ANOVA with cultivar and trial year, with the
-# residual checks. Composition: PERMANOVA with cultivar and trial year (marginal tests,
-# 99,999 permutations) and dispersion between cultivars, for each metric, each test
-# after the seed. Metschnikowia: detection compared with Fisher's exact test, and mean
-# relative abundance in the samples where it was detected.
+# No-access samples only. Hill numbers: ANOVA with cultivar and trial year (sequential,
+# then type II sums of squares), with the residual checks. Composition: PERMANOVA with
+# cultivar and trial year (marginal tests, 99,999 permutations) and dispersion between
+# cultivars, for each metric, each test after the seed. Metschnikowia: detection
+# compared with Fisher's exact test, and mean relative abundance in the samples where
+# it was detected.
 
 no_access <- filter(samples, modality == "No_Visitors")
 
 aov_richness_no_access <- aov(Richness_sqrt ~ genotype + Trial, data = no_access)
 summary(aov_richness_no_access)
+car::Anova(aov_richness_no_access, type = 2)
 shapiro.test(residuals(aov_richness_no_access))
 car::leveneTest(residuals(aov_richness_no_access) ~ no_access$genotype)
 
 aov_ens1_no_access <- aov(ENS1_log ~ genotype + Trial, data = no_access)
 summary(aov_ens1_no_access)
+car::Anova(aov_ens1_no_access, type = 2)
 shapiro.test(residuals(aov_ens1_no_access))
 car::leveneTest(residuals(aov_ens1_no_access) ~ no_access$genotype)
 
 aov_ens2_no_access <- aov(ENS2_log ~ genotype + Trial, data = no_access)
 summary(aov_ens2_no_access)
+car::Anova(aov_ens2_no_access, type = 2)
 shapiro.test(residuals(aov_ens2_no_access))
 car::leveneTest(residuals(aov_ens2_no_access) ~ no_access$genotype)
 
