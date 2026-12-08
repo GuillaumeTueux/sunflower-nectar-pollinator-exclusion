@@ -10,13 +10,19 @@ microbial load, visitor activity (camera traps) and floret volatiles were measur
 
 ## Data
 
-- Raw sequencing reads: ENA study [PRJEB121466](https://www.ebi.ac.uk/ena/browser/view/PRJEB121466)
-- Data used by the scripts: Recherche Data Gouv, [doi:10.57745/LGKSOT](https://doi.org/10.57745/LGKSOT)
+- Raw 16S and ITS reads: ENA study [PRJEB121466](https://www.ebi.ac.uk/ena/browser/view/PRJEB121466)
+- Nectar traits and sugar composition, camera-trap detections, culturability scores,
+  floret volatiles and the *Metschnikowia* ITS sequences used for OTU merging:
+  Recherche Data Gouv, [doi:10.57745/LGKSOT](https://doi.org/10.57745/LGKSOT)
 
-The scripts are run from the repository root. They read input files from `data/`,
-organised as below, and write results to `output/` (created by the scripts). The
-content of each file (columns, separators) is described in the header of the script
-that reads it.
+The 16S and ITS feature tables and taxonomy are not deposited: they are produced from
+the ENA reads with the read-processing pipeline. The *Metschnikowia* tree is built from
+the deposited FASTA file. Both steps are described under "Upstream steps".
+
+The scripts are run from the repository root and read their input files from `data/`,
+organised as below. The content of each file is described in the header of the script
+that reads it. Tables and some figures are written to `output/` (created by the
+scripts); the other figures are displayed in R.
 
 ```
 data/
@@ -73,9 +79,9 @@ of jittered points may differ slightly from the published figures.
 - Taxonomic assignment: QIIME 2 v2023.9.15, VSEARCH classifier (80% identity), SILVA
   138 NR99 (16S) and UNITE NR99 (ITS). Feature tables and taxonomy exported as text
   (`otutable.txt`, `taxonomy.tsv`).
-- *Metschnikowia* phylogeny: 184 OTU sequences and 169 UNITE reference sequences
-  aligned with MAFFT v7.505, trimmed with trimAl (columns with > 95% gaps), tree
-  inferred with FastTree2 (`-gtr -gamma`).
+- *Metschnikowia* phylogeny: the 184 OTU sequences and 169 UNITE reference sequences
+  of the deposited FASTA file aligned with MAFFT v7.505, trimmed with trimAl (columns
+  with > 95% gaps), tree inferred with FastTree2 (`-gtr -gamma`).
 - Visitor detection and classification: PolliCrop model (YOLO11x, model 09-25),
   https://forge.inrae.fr/astr/public/pollicrop
 - GC-MS data processing: MetAlign and MSClust (Supplementary Methods).
@@ -84,15 +90,9 @@ of jittered points may differ slightly from the published figures.
 
 ## Software
 
-R 4.5.1 with phyloseq 1.52.0, vegan 2.7.1, iNEXT 3.0.1, pairwiseAdonis 0.4.1, ape
-5.8.1, phytools 2.5.2, ggtree 3.16.3, ggtreeExtra 1.18.1, ggnewscale 0.5.2, emmeans
-2.0.0, multcomp 1.4.29, multcompView 0.1.10, car 3.1.3, dplyr 1.1.4, tidyr 1.3.1,
-tibble 3.3.0, readr 2.1.6, readxl 1.4.5, lubridate 1.9.4, ggplot2 4.0.3, ggtext
-0.2.0, ggh4x 0.3.1, patchwork 1.3.2, pheatmap 1.0.13 and ragg. phyloseq, ggtree and
-ggtreeExtra are Bioconductor packages; pairwiseAdonis is installed from GitHub
-(pmartinezarbizu/pairwiseAdonis).
-
-Python 3 with pandas.
+R 4.5.1 (packages and versions in the Methods of the manuscript, plus ragg for TIFF
+export) and Python 3 with pandas. phyloseq, ggtree and ggtreeExtra are installed from
+Bioconductor, pairwiseAdonis from GitHub (pmartinezarbizu/pairwiseAdonis).
 
 ## Citation
 
